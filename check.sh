@@ -73,6 +73,8 @@ if [ "$QUICK" -eq 0 ] && [ -x rom/build.sh ] && command -v clang >/dev/null; the
   step "rom"
   ./rom/build.sh --check
   record $? "the ROM image matches its source"
+  ./rom/demo/build.sh --check
+  record $? "the demonstration image matches its source"
 fi
 
 if [ "$QUICK" -eq 0 ] && command -v mdbook >/dev/null; then

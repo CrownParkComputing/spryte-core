@@ -5,6 +5,11 @@
 pub const ROM_ADDR: u32 = 0x0300_0000;
 pub const IMAGE: &[u8; 65536] = include_bytes!("../../../rom/rom.bin");
 
+/// The bundled Crown Park Computing demonstration: a static screen, a movable
+/// marker and A/B/C colour changes, with no BIOS and no disc. Authored bytes
+/// only; the machine zero-fills the rest of the ROM aperture.
+pub const DEMO: &[u8] = include_bytes!("../../../rom/demo/retro3do-demo.bin");
+
 // Project diagnostic ABI from rom/rom.s, not hardware-defined addresses/values.
 pub const RESULT: u32 = 0x0000_1000;
 pub const MAGIC: u32 = 0x524f_4d21;
