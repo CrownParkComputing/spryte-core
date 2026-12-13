@@ -1,0 +1,15 @@
+/target
+/book
+/docs/book
+/public
+/.tmp
+
+# Third-party corpus, fetched by corpus/fetch.sh and never committed
+/corpus/hardware/
+/corpus/patents/
+/corpus/sdk/
+/corpus/text/
+
+# Captured frames and agent run markers
+OUT/
+.aideck-run

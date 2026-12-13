@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: The gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Install mdbook
+        run: cargo install mdbook --version "^0.4" --locked
+      # The corpus is third-party material that is fetched, not stored here.
+      # check.sh runs this too; it is a step of its own so a failed download
+      # is reported as one.
+      - name: Fetch the corpus
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          corpus/fetch.sh
+      # One gate, so that what CI runs and what the developer runs locally
+      # cannot drift apart: format, lint, tests, the ledger's claims against
+      # the tree, the generated pages against the ledger, and the book.
+      - name: check.sh
+        run: ./check.sh
+
+  pages:
+    name: Publish the book
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install mdbook
+        run: cargo install mdbook --version "^0.4" --locked
+      - name: Build
+        run: |
+          cargo run -q -p ledger-gen
+          cp CLEAN-ROOM.md docs/clean-room.md
+          mdbook build docs --destination public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

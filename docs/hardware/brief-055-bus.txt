@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: LicenseRef-Spryte-Source-Available-1.0
+Brief 055 — emulated CPU bus observations, 2026-11-22 brief / 2026-11-23 run
+Observation only: no BIOS/disc code inspected or copied; no physical trace claim.
+
+Reproduce from repository root (destinations must not exist):
+mkdir -p target/brief-055/tmp
+TMPDIR="$PWD/target/brief-055/tmp" CARGO_NET_OFFLINE=true \
+  RETRO3DO_BUS_TRACE="$PWD/target/brief-055/bus-accesses.log" \
+  tools/c5-title-boot.sh <library>/bios/panafz1.bin \
+  "<library>/games/Road Rash (USA).chd" target/brief-055/run 600 original
+
+title diagnostic: instructions 128122717; cycles 252954860; complete frames 600; drive medium reads: 0 calls, 0 bytes; mounted disc Some(0); stop None
+Baseline: instructions 128122717; cycles 252954860. Deltas: 0; 0.
+Raw trace SHA-256: ec71d69347a5d1fe05e9a88364b12e3a852b2eba2130e834d25f8b3cfba19788
+Raw trace and 600 PPMs stay under target/brief-055; compact evidence stays in the source tree.
+Fields: cycle before access; completed frames at quantum start; R/W; CPU address;
+        width; bus value; decoded device/offset; delivery or abort outcome.
+For rejected reads, bus value is a model placeholder, not a hardware response.
+Frame 2 is the last changing capture. after_frame >= 2 observes after its completion.
+Frame labels use quantum start; cycle stamps are per access, before its cycle.
+
+Captured register access counts:
+  Clio R: 66305
+  Clio W: 1206
+  Nvram R: 33761
+  Nvram W: 33761
+  SlowBus W: 786
+  Uncle R: 1
+  Uncle W: 1
+  CLIO expansion control/DIPIR 0x03400400..0x03400417: R=0 W=0 (entire run, including aborts)
+  CLIO SEL 0x03400500..0x0340053f: R=0 W=0 (entire run, including aborts)
+  CLIO POLL 0x03400540..0x0340057f: R=0 W=0 (entire run, including aborts)
+  CLIO CMDSTAT 0x03400580..0x034005bf: R=0 W=0 (entire run, including aborts)
+  CLIO DATA 0x034005c0..0x034005ff: R=0 W=0 (entire run, including aborts)
+  BLUE Other1 fake expansion bus 0x03404000..0x0340403f: R=0 W=0 (entire run, including aborts)
+  SlowBus SLOW2 additional expansion 0x03180000..0x031bffff: R=0 W=0 (entire run, including aborts)
+  Aborted accesses: 0
+
+All exact combinations in quanta starting after frame 2 (none omitted):
+  R 0x03400034 Word 0x00000105 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=50; first cycle/frame=6388944/2; last=6389728/2
+  R 0x03400034 Word 0x00000106 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=49; first cycle/frame=6389744/2; last=6390512/2
+  R 0x03400034 Word 0x00000804 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=50; first cycle/frame=6390528/2; last=6391312/2
+  R 0x03400034 Word 0x00000805 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=50; first cycle/frame=6391328/2; last=6392112/2
+  R 0x03400034 Word 0x00000806 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=49; first cycle/frame=6392128/2; last=6392896/2
+  R 0x03400034 Word 0x00000807 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=50; first cycle/frame=6392912/2; last=6393696/2
+  R 0x03400034 Word 0x00000808 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=50; first cycle/frame=6393712/2; last=6394496/2
+  R 0x03400034 Word 0x00000809 Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=49; first cycle/frame=6394512/2; last=6395280/2
+  R 0x03400034 Word 0x0000080a Clio+0x0034 Delivered { device: Clio, offset: 52 }; count=1; first cycle/frame=6395296/2; last=6395296/2
+  W 0x03400044 Word 0x00000002 Clio+0x0044 Delivered { device: Clio, offset: 68 }; count=1196; first cycle/frame=6395380/2; last=252751484/599
+  R 0x03400000 Word 0x02010000 Clio+0x0000 Delivered { device: Clio, offset: 0 }; count=1; first cycle/frame=6400184/2; last=6400184/2
+  R 0x03400004 Word 0x00000000 Clio+0x0004 Delivered { device: Clio, offset: 4 }; count=1; first cycle/frame=6400828/2; last=6400828/2
+  W 0x03400004 Word 0x00000000 Clio+0x0004 Delivered { device: Clio, offset: 4 }; count=1; first cycle/frame=6400833/2; last=6400833/2
+  R 0x0340c004 Word 0x00000000 Uncle+0x0004 Delivered { device: Uncle, offset: 4 }; count=1; first cycle/frame=6400838/2; last=6400838/2
+  W 0x0340c004 Word 0x00000000 Uncle+0x0004 Delivered { device: Uncle, offset: 4 }; count=1; first cycle/frame=6400843/2; last=6400843/2
+
+After frame 3: 1194 accesses, 1 distinct address/value/outcome patterns.
+  first: cycle=6803651 frame=3 W 0x03400044 Word 0x00000002 Delivered { device: Clio, offset: 68 }
+  last: cycle=252751484 frame=599 W 0x03400044 Word 0x00000002 Delivered { device: Clio, offset: 68 }
+
+Early slow-bus samples (register traffic, not input-program contents):
+  cycle=62 frame=0 W 0x03100008 Word 0x000000ff Delivered { device: SlowBus, offset: 8 }
+  cycle=64 frame=0 W 0x03100008 Word 0x000000ff Delivered { device: SlowBus, offset: 8 }
+  cycle=2920 frame=0 W 0x03100004 Word 0x000000ff Delivered { device: SlowBus, offset: 4 }
+  cycle=2922 frame=0 W 0x03100004 Word 0x000000ff Delivered { device: SlowBus, offset: 4 }
+  cycle=165525 frame=0 R 0x03140000 Word 0x00000000 Delivered { device: Nvram, offset: 0 }
+  cycle=165526 frame=0 R 0x03140004 Word 0x00000000 Delivered { device: Nvram, offset: 4 }
+  cycle=373824 frame=0 W 0x0315fff8 Word 0x00000000 Delivered { device: Nvram, offset: 131064 }
+  cycle=373825 frame=0 W 0x0315fffc Word 0x00000000 Delivered { device: Nvram, offset: 131068 }
+
+Frame observations:
+  Captured frames: 600
+  Distinct frame hashes: 2
+  First frame SHA-256: f1ace55ea71dc52e47b3a8687c9334cce235ae21dcacd05d09b4c101be7c5ecb
+  Frames 2–600 identical: True
+  Frame 2 SHA-256: 1585e74403e271dba55906ed057f65f61dd8b7c336295c917fb0e42ab08cd7be
+  Frame 2 equals assets/boot_animation.ppm: True
+  Visual inspection recorded separately in docs/modules/xbus.md.

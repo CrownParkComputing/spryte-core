@@ -1,0 +1,18 @@
+spryte-core
+
+Copyright (c) 2026 Crown Park Computing. All rights reserved.
+
+This project is source-available under the Spryte Source-Available Licence
+(see LICENSE); any use beyond reading it requires prior written permission
+from Crown Park Computing.
+
+Third-party material
+--------------------
+
+- The corpus (corpus/) is third-party material: The 3DO Company's SDK
+  headers, Panasonic service documentation, ARM data sheets and patents. It
+  is not part of this repository. corpus/fetch.sh downloads it from the
+  community archives trapexit/3do-devkit and trapexit/3do-docs at pinned
+  commits, and it remains under its upstream terms.
+- Rust dependencies are used under their own licences; the exact set is
+  listed by Cargo.lock.

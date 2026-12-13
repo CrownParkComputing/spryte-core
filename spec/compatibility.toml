@@ -1,0 +1,2158 @@
+# SPDX-License-Identifier: LicenseRef-Spryte-Source-Available-1.0
+#
+# The 3DO library, as this project accepts it.
+#
+# This file is the compatibility table's data. `docs/compatibility.md` renders
+# it and `tools/compat-gen` checks it: the gate fails if a column claims
+# something the tree cannot show.
+#
+# The four claim columns are states, not adjectives:
+#
+#   not tried   nothing has been attempted for this title yet
+#   blocked     the attempt cannot be made until something else lands; the
+#               reason says what
+#   yes         measured, and the measurement is in this repository
+#   no          measured, and it did not work; the reason says where it stopped
+#
+# A `yes` is only accepted with evidence that exists in the tree: a captured
+# frame under `assets/` for Boots, a golden trace under `crates/trace` for
+# Matches. A Matches claim without a trace is rejected, which is what
+# milestone C7 of SCOPE.md asks for.
+#
+# Where the list of titles came from
+# ---------------------------------
+#
+# The `listing` rows are the "Commercially released games" section of the
+# public listing of 3DO software:
+#
+#   https://en.wikipedia.org/wiki/List_of_3DO_games   (retrieved 2026-11-23)
+#
+# That page is a catalogue of titles, publishers, regions and release dates.
+# It is used for nothing else: no behaviour of the machine is taken from it,
+# and it is not a hardware authority. `tools/library-listing.py` re-derives
+# the rows from the page, so the vendored list can be checked against it
+# rather than trusted.
+#
+# The `project` rows are titles this project listed before the public listing
+# was consulted, and that the listing does not carry. They are kept with that
+# recorded: whether they shipped for the 3DO is a catalogue question, and the
+# difference is shown in the table rather than resolved by assertion.
+#
+# The images are not in this repository. They are in the library directory
+# named below, and every dump records the SHA-256 of the file it names, so an
+# image is identified by its content and not by its file name.
+
+[library]
+listing = "https://en.wikipedia.org/wiki/List_of_3DO_games"
+retrieved = "2026-11-23"
+section = "Commercially released games"
+games = "~/3do-library/games"
+bios = "~/3do-library/bios"
+[[title]]
+name = "Advanced Dungeons & Dragons: DeathKeep"
+developer = "Lion Entertainment"
+publisher = "Strategic Simulations, Inc."
+released = "1995-11-20"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Advanced Dungeons & Dragons: Slayer"
+developer = "Lion Entertainment"
+publisher = "Strategic Simulations, Inc. (NA); Mindscape (PAL); T&E Soft (JP)"
+released = "1994-09-08"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "AI Shogi"
+developer = "Taito"
+publisher = "Taito"
+released = "1995-09-14"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Akagi Tōhaiden"
+developer = "Micronet"
+publisher = "Micronet"
+released = "1996-01-13"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Alfred Hitchcock Presents"
+developer = "Toyota"
+publisher = "Panasonic"
+released = "1994"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Alone in the Dark"
+developer = "I-Motion, Krisalis Software"
+publisher = "Interplay Productions (NA); Infogrames (PAL); Pony Canyon (JP)"
+released = "1994-08-03"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Alone in the Dark (USA).chd"]
+sha256 = { "Alone in the Dark (USA).chd" = "8f70dbb76d072d1b3c8dbd482bb373db240e8b0316c8f03f974c958a8b69b29c" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Alone in the Dark 2"
+developer = "I-Motion, Krisalis Software"
+publisher = "Interplay Productions (NA); Infogrames Multimedia (PAL); Electronic Arts Victor (JP)"
+released = "1995-09-08"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Alone in the Dark 2 (USA).chd"]
+sha256 = { "Alone in the Dark 2 (USA).chd" = "e655e364e26dd3e3e160833e2684bcfa4bd6b416267c44c877b04e132bebaba1" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Another World"
+developer = "Interplay Productions, Lil' Gangsters Entertainment"
+publisher = "Interplay Productions; Electronic Arts Victor (JP)"
+released = "1994"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Out of This World (USA).chd"]
+sha256 = { "Out of This World (USA).chd" = "60c8b268d522d271a2253e748bcd367f5f3b786eb481fa424c1d7542738e60da" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Aqua World: Umibi Monogatari"
+developer = "Mizuki"
+publisher = "Mizuki"
+released = "1995-10-13"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Armageddon"
+developer = "GoldStar / LG Electronics"
+publisher = "GoldStar / LG Electronics"
+released = "1996"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "AutoBahn Tokio"
+developer = "Sanai Enterprise, Sanyei Shobou"
+publisher = "Panasonic"
+released = "1995-12-22"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Bakushō!! All Yoshimoto Quiz-Ou Ketteisen"
+developer = "Tose"
+publisher = "Yoshimoto Kogyo"
+released = "1995-03-24"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Ballz: The Director's Cut"
+developer = "Cave Logic Studios, PF.Magic"
+publisher = "Panasonic; BMG Interactive (JP)"
+released = "1995-09-13"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Battle Blues"
+developer = "Shin's Deco"
+publisher = "GoldStar / LG Electronics"
+released = "1996"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Battle Chess"
+developer = "Krisalis Software"
+publisher = "Interplay Productions; Electronic Arts Victor (JP)"
+released = "1994-09-16"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Battle Chess (USA).chd"]
+sha256 = { "Battle Chess (USA).chd" = "bbcfac3d7b1b6459a5d56ef8919b6336ec9a8a6d59aec9c8ae7c9fb387ec0ec7" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Battle Pinball"
+developer = "Japan DataWorks"
+publisher = "Panasonic"
+released = "1994-11-25"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "BattleSport"
+developer = "Cyclone Studios"
+publisher = "The 3DO Company"
+released = "1995-12-15"
+regions = ["NA", "PAL"]
+source = "listing"
+
+dumps = ["BattleSport (USA).chd"]
+sha256 = { "BattleSport (USA).chd" = "7a586b9635edb38f4148332e5614b65b7c993ecb2aef2fe9c8fc582c174ddc44" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "BC Racers"
+developer = "Core Design"
+publisher = "GoldStar / LG Electronics"
+released = "1995"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Belzerion"
+developer = "Human Entertainment"
+publisher = "Human Entertainment"
+released = "1994-12-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Blade Force"
+developer = "Studio 3DO"
+publisher = "The 3DO Company"
+released = "1995-10-02"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Blue Forest Story: Kaze no Fūin"
+developer = "Right Stuff"
+publisher = "Panasonic"
+released = "1996-04-26"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Bonogurashi"
+developer = "Amuse Productions, Bandai Visual"
+publisher = "Amuse Productions"
+released = "1995-04-21"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Brain Dead 13"
+developer = "ReadySoft"
+publisher = "ReadySoft"
+released = "1995-12-15"
+regions = ["NA"]
+source = "listing"
+
+dumps = ["BrainDead 13 (USA) (Disc 1) (RE-1).chd"]
+sha256 = { "BrainDead 13 (USA) (Disc 1) (RE-1).chd" = "0ff8a0487d4307d52cfee3b06dd14878a6d6dff69f5ad710f74bbebf8327a8df" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Burning Soldier"
+developer = "Genki"
+publisher = "Panasonic; Pack-In-Video (JP)"
+released = "1994-06-25"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Bust-a-Move"
+developer = "Microcabin"
+publisher = "Taito (JP); Panasonic (NA)"
+released = "1995-11-22"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Cannon Fodder"
+developer = "Sensible Software"
+publisher = "Virgin Interactive"
+released = "1994"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Captain Quazar"
+developer = "Cyclone Studios"
+publisher = "The 3DO Company"
+released = "1996-01-29"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Carrier: Fortress at Sea"
+developer = "RMG Dentsu USA"
+publisher = "Panasonic"
+released = "1995-04-04"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Casper"
+developer = "Logicware"
+publisher = "Interplay Productions"
+released = "1996-09-15"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Chiki Chiki Machine Mō Race"
+developer = "Future Pirates"
+publisher = "Future Pirates"
+released = "1994-03-20"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Chiki Chiki Machine Mō Race 2: In Space"
+developer = "Future Pirates"
+publisher = "Future Pirates"
+released = "1995-08-11"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Club 3DO: Station Invasion"
+developer = "Studio 3DO"
+publisher = "The 3DO Company"
+released = "1994-12-06"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Corpse Killer"
+developer = "Digital Pictures"
+publisher = "Acclaim Distribution (NA); Acclaim Japan (JP)"
+released = "1995-03-01"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Cowboy Casino"
+developer = "The Computer Studio, Intellimedia Sports"
+publisher = "IntelliPlay"
+released = "1995-07-21"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Crash 'n Burn"
+developer = "Crystal Dynamics"
+publisher = "Crystal Dynamics"
+released = "1993-10-04"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Crayon Shin-chan: Puzzle Daimaou no Nazo"
+developer = "Tose"
+publisher = "Bandai"
+released = "1995-03-10"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Creature Shock"
+developer = "Argonaut Software"
+publisher = "Virgin Interactive"
+released = "1996-03-19"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Crime Patrol"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1994-11-15"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Cyberdillo"
+developer = "Pixel Technologies"
+publisher = "Panasonic"
+released = "1996-04-15"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Cyberia"
+developer = "Xatrix Entertainment"
+publisher = "Interplay Productions; Electronic Arts Victor (JP)"
+released = "1994-11-01"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "D; •D no Shokutaku: Director's Cut"
+developer = "Warp"
+publisher = "Panasonic; Sanei Shobo Publishing (JP)"
+released = "1995-04-01"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "The Daedalus Encounter"
+developer = "Life Like Productions, Palmsoft"
+publisher = "Panasonic; Hatnet (JP)"
+released = "1995-09-30"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Daedalus Encounter, The (USA) (Disc 1).chd"]
+sha256 = { "Daedalus Encounter, The (USA) (Disc 1).chd" = "a997ab5d96d0d36dded1abdde809ac62fa849d8305fb9bb8eed8c4997c8758fc" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Defcon 5"
+developer = "Millennium Interactive"
+publisher = "GoldStar / LG Electronics (PAL); Multisoft (JP)"
+released = "1995"
+regions = ["JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Demolition Man"
+developer = "Alexandria, Inc."
+publisher = "Virgin Interactive"
+released = "1994-11-23"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "DinoPark Tycoon"
+developer = "Manley & Associates"
+publisher = "MECC"
+released = "1994-12-31"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Doctor Hauzer"
+developer = "Riverhillsoft"
+publisher = "Panasonic"
+released = "1994-04-29"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Doom"
+developer = "Art Data Interactive, id Software, Logicware"
+publisher = "Art Data Interactive; Basho House (JP)"
+released = "1996-01-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Doom (USA).chd"]
+sha256 = { "Doom (USA).chd" = "0da52b62ac359e10d66473b1c210491d1e2c47cf46ac5854c9b78b9979ae83d1" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Doraemon Yūjō Densetsu"
+developer = "Riverhillsoft"
+publisher = "Shogakukan"
+released = "1995-04-07"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Dragon Lore: The Legend Begins"
+developer = "Cryo Interactive"
+publisher = "Mindscape"
+released = "1995-10-30"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Dragon Tycoon Edge"
+developer = "Sala International"
+publisher = "Sanyo"
+released = "1995-02-24"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Dragon's Lair"
+developer = "ReadySoft"
+publisher = "ReadySoft; T&E Soft (JP)"
+released = "1994-03-26"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Drug Wars"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1994"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Eigo de Go!"
+developer = "Gakken"
+publisher = "Gakken"
+released = "1996-02-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Emit Vol. 1: Toki no Maigo"
+developer = "Koei"
+publisher = "Koei"
+released = "1995-04-14"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Emit Vol. 2: Inochigake no Tabi"
+developer = "Koei"
+publisher = "Koei"
+released = "1995-07-14"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Emit Vol. 3: Watashi ni Sayonara o"
+developer = "Koei"
+publisher = "Koei"
+released = "1995-09-14"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Escape from Monster Manor"
+developer = "Studio 3DO"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1994-03-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "The Eye of Typhoon"
+developer = "Viccom"
+publisher = "GoldStar / LG Electronics"
+released = "1996"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "F1GP"
+developer = "Dynamite, Opera House"
+publisher = "Pony Canyon"
+released = "1995-10-28"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Family Feud"
+developer = "Eurocom"
+publisher = "GameTek"
+released = "1994-05-06"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Fatty Bear's Birthday Surprise"
+developer = "Humongous Entertainment"
+publisher = "Humongous Entertainment (NA); Marubeni, Media Vision (JP)"
+released = "1994"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Fatty Bear's Fun Pack"
+developer = "Humongous Entertainment"
+publisher = "Humongous Entertainment (NA); Marubeni, Media Vision (JP)"
+released = "1994"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "FIFA International Soccer"
+developer = "Extended Play Productions"
+publisher = "EA Sports"
+released = "1994"
+regions = ["NA", "PAL"]
+source = "listing"
+
+dumps = ["FIFA International Soccer (USA, Korea).chd"]
+sha256 = { "FIFA International Soccer (USA, Korea).chd" = "3d784d234a1f67b21f893e58ede69da5fa10322fc0c8cca2a20b5a2bdd688ebc" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Firewall: Man vs. Machine"
+developer = "Visionary Media, Inc."
+publisher = "GoldStar / LG Electronics"
+released = "1996"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Flashback: The Quest for Identity"
+developer = "Delphine Software International, Tiertex Design Studios"
+publisher = "U.S. Gold; Electronic Arts Victor, Interplay Productions (JP)"
+released = "1995-02-17"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Flashback - The Quest for Identity (USA) (En,Fr).chd"]
+sha256 = { "Flashback - The Quest for Identity (USA) (En,Fr).chd" = "991218de348e73d83cda194cc7cebd8748cb26a0fc3f25885a4979f86703803c" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Flying Nightmares"
+developer = "Life Like Productions, Simis Limited"
+publisher = "Domark Software"
+released = "1995-09-08"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Foes of Ali"
+developer = "Gray Matter"
+publisher = "EA Sports"
+released = "1995-12-15"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Fun 'n Games"
+developer = "Williams Entertainment"
+publisher = "Panasonic (NA); Virgin Interactive (JP)"
+released = "1995-02-17"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Furopon World"
+developer = "Warp"
+publisher = "Warp"
+released = "1995-09-14"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Gakkō no Kowai Uwasa: Hanako-San ga Kita!!"
+developer = "JASPAC"
+publisher = "Amuse Productions"
+released = "1995-08-11"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Game no Tatsujin"
+developer = "Sunsoft"
+publisher = "Sunsoft"
+released = "1995-06-09"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Gex"
+developer = "Crystal Dynamics"
+publisher = "Crystal Dynamics (NA); BMG Interactive"
+released = "1995-04"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Gex (USA, Europe).chd"]
+sha256 = { "Gex (USA, Europe).chd" = "c993df4e9bbbb7999782e0fc51f5f638e56799844897098d42c19858cc335e4d" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Goal FH"
+developer = "JASPAC, NHK"
+publisher = "Carrozzeria Japan"
+released = "1995-10-13"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Gridders"
+developer = "Tetragon"
+publisher = "The 3DO Company"
+released = "1994-07-13"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Guardian War"
+developer = "Microcabin"
+publisher = "Panasonic"
+released = "1994-09-20"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Hell: A Cyberpunk Thriller"
+developer = "Take-Two Interactive, Tetragon"
+publisher = "GameTek"
+released = "1994-12"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Hello Kitty: Asobi no Omochabako"
+developer = "Mizuki"
+publisher = "Mizuki, Sanrio"
+released = "1995-06-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "The Horde"
+developer = "Toys For Bob"
+publisher = "Crystal Dynamics (NA); BMG Interactive (PAL); Byse, Inc. (JP)"
+released = "1994-03-08"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Icebreaker"
+developer = "Magnet Interactive Studios"
+publisher = "Panasonic"
+released = "1995-08-15"
+regions = ["NA"]
+source = "listing"
+
+dumps = ["Icebreaker (USA).chd"]
+sha256 = { "Icebreaker (USA).chd" = "510ada7d3293114d5880bfd4289bf73675c17ae9d296526dcdffdff8136054f7" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Ide Yōsuke Meijin no Shin Jissen Mahjong"
+developer = "Capcom"
+publisher = "Capcom"
+released = "1996-06-28"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Idol Janshi Suchie-Pai Special"
+developer = "Jaleco"
+publisher = "Jaleco"
+released = "1995-01-12"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Idol Mahjong Final Romance 2: Hyper Edition"
+developer = "Infini Entertainment Technology, Video System"
+publisher = "ASK Kodansha"
+released = "1996-01-19"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Igo Time Trial: Shikatsu Daihyakka"
+developer = "Ematec"
+publisher = "Ematec"
+released = "1995-08-11"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Igo Time Trial: Thumego 1"
+developer = "Ematec"
+publisher = "Ematec"
+released = "1994-08-06"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Īda Jōji Nightmare Interactive: Moon Cradle - Igyō no Hanayome"
+developer = "Tose"
+publisher = "Pack-In-Video"
+released = "1995-12-15"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Immercenary"
+developer = "Five Miles Out"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1995-03-16"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "The Incredible Machine"
+developer = "Dynamix"
+publisher = "Dynamix; Sierra On-Line, T&E Soft (JP)"
+released = "1994-05-07"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Incredible Machine, The (USA).chd"]
+sha256 = { "Incredible Machine, The (USA).chd" = "fd5b5c3996548bf971df23d0bfd289d5681c04a7b61a6bfed5db46f71a27a878" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Insect War"
+developer = "Riverhillsoft"
+publisher = "Panasonic"
+released = "1994-12-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Iron Angel of the Apocalypse"
+developer = "Synergy, Inc."
+publisher = "Panasonic (JP); Synergy Interactive"
+released = "1994-04-09"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Iron Angel of the Apocalypse - Tetsujin (USA).chd"]
+sha256 = { "Iron Angel of the Apocalypse - Tetsujin (USA).chd" = "544171d413e78d92c0fed8d8997336c0396dda186b7b59efe3f12ea9ce960989" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Iron Angel of the Apocalypse: The Return"
+developer = "Synergy, Inc."
+publisher = "Synergy, Inc (JP); Synergy Interactive (NA)"
+released = "1995-09-22"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Ishida Yoshio Kudan no Igo Seiha"
+developer = "G.A.M."
+publisher = "Electronic Arts Victor"
+released = "1995-01-27"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "J.League Virtual Stadium"
+developer = "JASPAC"
+publisher = "Electronic Arts Victor"
+released = "1994-11-03"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "J.League Virtual Stadium '95"
+developer = "EA Sports"
+publisher = "Electronic Arts Victor"
+released = "1995-10-27"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "J.B. Harold: Blue Chicago Blues"
+developer = "Riverhillsoft"
+publisher = "Riverhillsoft"
+released = "1995-11-22"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Jammit"
+developer = "GTE Vantage"
+publisher = "GTE Entertainment"
+released = "1994-11-01"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Jikki Pachi-Slot Simulator Vol. 1"
+developer = "Nexton"
+publisher = "Electronic Arts Victor"
+released = "1995-07-21"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "John Madden Football"
+developer = "High Score Productions"
+publisher = "EA Sports; Electronic Arts Victor (JP)"
+released = "1994-05-06"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Johnny Bazookatone"
+developer = "Arc Developments"
+publisher = "U.S. Gold"
+released = "1995"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Jurassic Park Interactive"
+developer = "Studio 3DO"
+publisher = "Universal Interactive Studios; Panasonic (JP)"
+released = "1994-05-10"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Kakinoki Shogi"
+developer = "ASCII Corporation"
+publisher = "Panasonic"
+released = "1994-10-21"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Kero Kero Keroppi to Origami no Tabibito"
+developer = "JASPAC, Mizuki"
+publisher = "Mizuki, Sanrio"
+released = "1995-06-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Killing Time"
+developer = "Studio 3DO"
+publisher = "The 3DO Company"
+released = "1995-08-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Killing Time (USA) (RE1).chd"]
+sha256 = { "Killing Time (USA) (RE1).chd" = "9e46d0fe765679a54db7892a4c03fe6eb361c9e7ed044edefda060a46d695a45" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Thayer's Quest"
+developer = "Interplay Productions, Virtual Image Productions"
+publisher = "Interplay Productions"
+released = "1995-07-18"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Konpeki no Kantai"
+developer = "Microcabin"
+publisher = "Tokuma Shoten"
+released = "1995-04-21"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Kurokishi no Kamen"
+developer = "HummingBirdSoft"
+publisher = "Panasonic"
+released = "1994-05-28"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "The Last Bounty Hunter"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1995-10-16"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Lemmings"
+developer = "DMA Design"
+publisher = "Psygnosis (NA); Electronic Arts Victor (JP)"
+released = "1994"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Lost Eden"
+developer = "Cryo Interactive"
+publisher = "Virgin Interactive"
+released = "1995-03-01"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "The Lost Files of Sherlock Holmes"
+developer = "Mythos Software"
+publisher = "Electronic Arts"
+released = "1994-06-01"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Lucienne's Quest"
+developer = "Microcabin"
+publisher = "Panasonic (NA); Microcabin (JP)"
+released = "1995-09-14"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Macaroni Hōren Shō Interactive"
+developer = "Future Pirates"
+publisher = "Toshiba EMI"
+released = "1995-01-13"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Mad Dog II: The Lost Gold"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1994-09-01"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Mad Dog McCree"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1994-01"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Mahjong Gokū Tenjiku"
+developer = "Chat Noir"
+publisher = "ASCII Corporation"
+released = "1994-06-25"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Mahjong-kyo Jidai: AV Gal Seifukuhen"
+developer = "Micronet"
+publisher = "Micronet"
+released = "1994-07-20"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Mahjong-kyo Jidai: Ko Gal Hokagohen"
+developer = "Micronet"
+publisher = "Micronet"
+released = "1995-10-18"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Masters: Harukanaru Augusta 3"
+developer = "T&E Soft"
+publisher = "T&E Soft"
+released = "1994-07-09"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Mazer"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1995-07-31"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "MegaRace"
+developer = "Cryo Interactive"
+publisher = "Mindscape; Multisoft (JP)"
+released = "1994-05"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Microcosm"
+developer = "Psygnosis"
+publisher = "Psygnosis (NA); T&E Soft (JP)"
+released = "1994-03-14"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Mind Teazzer"
+developer = "Vivid Interactive"
+publisher = "Vivid Interactive"
+released = "1994"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Mirai Shōnen Konan Digital Library"
+developer = "Bandai Visual"
+publisher = "Bandai Visual"
+released = "1995-10-20"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Monoshiri Koro Yūgaku"
+developer = "Shinko Human Create"
+publisher = "Shinko Human Create"
+released = "1995-12-15"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Montana Jones"
+developer = "Future Pirates"
+publisher = "Future Pirates"
+released = "1995-01-20"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Murphy da yo Zenin Shūgō"
+developer = "Vantan International"
+publisher = "Vantan International"
+released = "1994-10-21"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Myst"
+developer = "Microcabin"
+publisher = "Panasonic; Microcabin (JP)"
+released = "1995-03-17"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "N.O.B.: Neo Organic Bioform"
+developer = "Octagon Entertainment"
+publisher = "Sanyo"
+released = "1995-12-15"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Nemurenu Yoru no Chīsana Ohanashi"
+developer = "Amuse Productions"
+publisher = "Amuse Productions"
+released = "1994-12-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "NeuroDancer: Journey Into the Neuronet!"
+developer = "Electric Dreams Inc."
+publisher = "PIXIS Interactive"
+released = "1994-12-06"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Nice Body All-Star Suiei Taikai"
+developer = "BrainBusters, East Wind Corporation"
+publisher = "Fuji Television"
+released = "1995-05-19"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Night Trap"
+developer = "Digital Pictures"
+publisher = "Virgin Interactive; Virgin Games (JP)"
+released = "1994-01"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Night Trap (USA) (Disc 1).chd"]
+sha256 = { "Night Trap (USA) (Disc 1).chd" = "665e6f237bdb8d871cc325fa53380e3f9dcb145e96e672aa16378466c14e0903" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Nishimura Kyōtarō Travel Mystery: Akugyaku no Kisetsu - Tokyo~Nanki Shirahama Renzoku Satsujin Jiken"
+developer = "Tose"
+publisher = "Pack-In-Video, Panasonic"
+released = "1994-11-25"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Nobunaga no Yabō: Haōden"
+developer = "Koei"
+publisher = "Koei"
+released = "1994-09-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Nontan to Issho: Hoshino Okurimono"
+developer = "Victor Entertainment"
+publisher = "Panasonic"
+released = "1995-05-19"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Nontan to Issho: Nohara de Asobo"
+developer = "Victor Entertainment"
+publisher = "Panasonic"
+released = "1994-06-11"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Novastorm"
+developer = "Psygnosis"
+publisher = "Psygnosis (NA); T&E Soft (JP)"
+released = "1994-10-07"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Off-World Interceptor"
+developer = "Crystal Dynamics"
+publisher = "Crystal Dynamics; BMG Interactive (JP)"
+released = "1994-11-23"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Olympic Soccer"
+developer = "Silicon Dreams, Tiertex Design Studios"
+publisher = "Eidos Interactive, Panasonic, U.S. Gold"
+released = "1996-04-12"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Olympic Summer Games"
+developer = "Silicon Dreams, Tiertex Design Studios"
+publisher = "Eidos Interactive, Panasonic, U.S. Gold"
+released = "1996-06"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Oneesan to Issho! Janken Paradise"
+developer = "V.I.P. Corporation"
+publisher = "Intarus"
+released = "1994-12-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Oneesan to Issho! Kisekae Paradise"
+developer = "B.S.S. Corporation"
+publisher = "B.S.S. Corporation"
+released = "1995-11-22"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Ōkoku no Grand Chef"
+developer = "Sala International"
+publisher = "Sala International"
+released = "1996-03-01"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Oyaji Hunter Mahjong"
+developer = "Warp"
+publisher = "Warp"
+released = "1995-07-14"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Panzer General"
+developer = "Strategic Simulations, Inc."
+publisher = "Strategic Simulations, Inc. (NA); Mindscape (PAL)"
+released = "1995"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "PaTaank"
+developer = "PF.Magic"
+publisher = "PF.Magic; BMG Interactive (JP)"
+released = "1994-11-03"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Pebble Beach Golf Links"
+developer = "T&E Soft"
+publisher = "Panasonic; T&E Soft (JP)"
+released = "1994-03-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "The Perfect General"
+developer = "Game Guild"
+publisher = "Kirin Entertainment"
+released = "1996"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Peter Frankl: Puzzle no Tō"
+developer = "TBS Multimedia"
+publisher = "Hamlet"
+released = "1995-01-13"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "PGA Tour 96"
+developer = "Hitmen Productions, NuFX"
+publisher = "EA Sports"
+released = "1995-11"
+regions = ["NA", "PAL"]
+source = "listing"
+
+dumps = ["PGA Tour 96 (USA) (RE-1).chd"]
+sha256 = { "PGA Tour 96 (USA) (RE-1).chd" = "03d49f4439427ce9958b87ea7c5c74c4078dac1d529717a9d63e1b970de54844" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Phoenix 3"
+developer = "Gray Matter"
+publisher = "The 3DO Company"
+released = "1995"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Plumbers Don't Wear Ties"
+developer = "United Pixtures"
+publisher = "Kirin Entertainment"
+released = "1994-09-30"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "PO'ed"
+developer = "Any Channel"
+publisher = "Any Channel (NA); The 3DO Company (PAL)"
+released = "1995-11-06"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Policenauts"
+developer = "Konami"
+publisher = "Konami"
+released = "1995-09-29"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Pretty Soldier Sailor Moon S"
+developer = "Tose"
+publisher = "Bandai"
+released = "1995-03-17"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Primal Rage"
+developer = "Probe Entertainment"
+publisher = "GoldStar / LG Electronics"
+released = "1995-12-15"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Princess Maker 2"
+developer = "Gainax"
+publisher = "Microcabin"
+released = "1995-12-09"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Pro Stadium"
+developer = "Workman"
+publisher = "Sanyo"
+released = "1995-12-08"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Pro Yakyū Virtual Stadium: Professional Baseball"
+developer = "EA Sports"
+publisher = "Electronic Arts Victor"
+released = "1995-12-29"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Psychic Detective"
+developer = "Colossal Pictures, Electronic Arts"
+publisher = "Electronic Arts"
+released = "1995-11-10"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Puppet Tale"
+developer = "Microcabin"
+publisher = "Panasonic"
+released = "1994-07-23"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Putt-Putt Goes to the Moon"
+developer = "Humongous Entertainment"
+publisher = "Humongous Entertainment"
+released = "1994"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Putt-Putt Joins the Parade"
+developer = "Humongous Entertainment"
+publisher = "Humongous Entertainment (NA); Marubeni, Media Vision (JP)"
+released = "1994"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Putt-Putt's Fun Pack"
+developer = "Humongous Entertainment"
+publisher = "Humongous Entertainment (NA); Marubeni, Media Vision (JP)"
+released = "1994-06-01"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Pyramid Intruder"
+developer = "HighTech Lab. Japan"
+publisher = "Taito"
+released = "1995-08-11"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Quarantine"
+developer = "Imagexcel"
+publisher = "GameTek; Imagineer (JP)"
+released = "1995-03-17"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Quarterback Attack with Mike Ditka"
+developer = "Digital Pictures"
+publisher = "Acclaim Distribution"
+released = "1995-11-27"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Real Pinball"
+developer = "Japan DataWorks"
+publisher = "Panasonic"
+released = "1994-03-20"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Return Fire"
+developer = "Silent Software"
+publisher = "Prolific Publishing; The 3DO Company (JP)"
+released = "1995-01-11"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Return Fire (USA).chd"]
+sha256 = { "Return Fire (USA).chd" = "f0fb23d4e82883d6adee6d91d0c722494e93c4ce796dbaeaf58a4ac342f8f6b3" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Return Fire: Maps O' Death (expansion)"
+developer = "Silent Software"
+publisher = "Prolific Publishing (NA); The 3DO Company (PAL)"
+released = "1995-12-15"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Rise of the Robots"
+developer = "Art Data Interactive"
+publisher = "Absolute Entertainment (NA); Mirage (PAL)"
+released = "1995-03-17"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Road & Track Presents: The Need for Speed"
+developer = "Electronic Arts Canada"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1994-12-02"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Road & Track Presents - The Need for Speed (USA, Europe).chd"]
+sha256 = { "Road & Track Presents - The Need for Speed (USA, Europe).chd" = "847f34c00c2410c0c87c92408daa62eac23c88518cbd2c4423a3342e6de1f3ee" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Road Rash"
+developer = "Monkey Do Productions, New Level Software"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1994-08-19"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Road Rash (USA).chd"]
+sha256 = { "Road Rash (USA).chd" = "732b88ee6a8b5239702976fa147873f36be4688dc1da9de77a7f2555831ffd17" }
+bios = "panafz1.bin"
+notes = "Brief 055, 2026-11-23: the FZ-1 BIOS ran 600 frames and never reached the title - the bus trace shows no access to any CLIO expansion-cycle window, so the mounted drive was never read. Frames 2 to 600 are the BIOS logo in `assets/boot_animation.ppm`. Traffic: `docs/hardware/brief-055-bus.txt`; the measurement is written up in `docs/modules/xbus.md`, Brief 054: measured run, 2026-11-22. The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Robinson's Requiem"
+developer = "Silmarils"
+publisher = "ReadySoft"
+released = "1996-04-04"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Royal Pro Wrestling: Jikkyō Live!!"
+developer = "Natsume Co., Ltd."
+publisher = "Natsume Co., Ltd."
+released = "1996-02-23"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Samurai Shodown"
+developer = "Crystal Dynamics"
+publisher = "Crystal Dynamics (NA); BMG Interactive"
+released = "1994-11-23"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Sangokushi IV"
+developer = "Koei"
+publisher = "Koei"
+released = "1995-03-24"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Scramble Cobra"
+developer = "Genki"
+publisher = "Panasonic; Pack-In-Video (JP)"
+released = "1995-08-11"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Seal of the Pharaoh"
+developer = "System Sacom"
+publisher = "Panasonic (NA); ASK Kodansha (JP)"
+released = "1994-06-25"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Sesame Street: Numbers"
+developer = "Viridis Corporation"
+publisher = "EA Kids (NA); Electronic Arts Victor (JP)"
+released = "1994-03-01"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Sewer Shark"
+developer = "Digital Pictures"
+publisher = "Hasbro (NA); Virgin Interactive (PAL)"
+released = "1994"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Shadow: War of Succession"
+developer = "Tribeca Digital Studios"
+publisher = "Tribeca Digital Studios (NA); T&E Soft (JP)"
+released = "1994-09-02"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Shanghai: Triple-Threat"
+developer = "Activision, Success"
+publisher = "Activision (NA); Electronic Arts Victor (JP)"
+released = "1994-12-16"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Shelley Duvall's It's a Bird's Life"
+developer = "Sanctuary Woods"
+publisher = "Sanctuary Woods"
+released = "1994"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Shock Wave"
+developer = "The Advanced Technology Group"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1994-06-27"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Shock Wave (USA) (RE2).chd"]
+sha256 = { "Shock Wave (USA) (RE2).chd" = "87911b0826a4dbbcefb87d15def7d281ac56b75dd30301d67b1e95a89e238bd0" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Shock Wave 2: Beyond the Gate"
+developer = "Advanced Technology Group 2"
+publisher = "Electronic Arts Studios (NA); Electronic Arts (PAL)"
+released = "1995-12-31"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Shock Wave: Operation JumpGate (expansion)"
+developer = "The Advanced Technology Group"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1994-12-06"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Short Warp"
+developer = "Warp"
+publisher = "Warp"
+released = "1996-01-15"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Slam 'N Jam '95"
+developer = "Left Field Productions"
+publisher = "Crystal Dynamics (NA); BMG Interactive"
+released = "1995-05-23"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Slam 'n Jam '95 (USA) (Alt).chd"]
+sha256 = { "Slam 'n Jam '95 (USA) (Alt).chd" = "d091bb0ec44da73e2ef558ad4932db2edd8a83ff6f79bf8106820fcfb982db28" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Snow Job"
+developer = "iXL Interactive Excellence"
+publisher = "The 3DO Company"
+released = "1996-05-15"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Soccer Kid"
+developer = "Team17"
+publisher = "The 3DO Company"
+released = "1994-09-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Sotsugyō II: Neo Generation Special"
+developer = "Fill-in-Cafe"
+publisher = "Shar Rock"
+released = "1995-11-22"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Sotsugyō: Graduation Final"
+developer = "Fupac"
+publisher = "Shar Rock"
+released = "1994-12-09"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Space Ace"
+developer = "ReadySoft"
+publisher = "ReadySoft"
+released = "1995-07-17"
+regions = ["NA"]
+source = "listing"
+
+dumps = ["Space Ace (USA).chd"]
+sha256 = { "Space Ace (USA).chd" = "96e19a6b2289e57032a70167541a287b4ba01ab1754ee2d32deeaf20a68348e2" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Space Hulk: Vengeance of the Blood Angels"
+developer = "Key Game"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1995-09-13"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Space Hulk - Vengeance of the Blood Angels (USA).chd"]
+sha256 = { "Space Hulk - Vengeance of the Blood Angels (USA).chd" = "0aeeab9dc4a301a5f3c74bc5fbbb9111e940f38a95b3a6fc9183378926dc31ae" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Space Pirates"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1995-06-26"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Space Shuttle"
+developer = "Amazing Media"
+publisher = "The Software Toolworks"
+released = "1994-10-06"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Star Control II"
+developer = "Toys For Bob"
+publisher = "Crystal Dynamics (NA); BMG Interactive"
+released = "1994-09-26"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Star Control II (USA).chd"]
+sha256 = { "Star Control II (USA).chd" = "baf3a803f8f0fae961bf77386ed681963c6af485580937daa53bfcc0d4a15b0f" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Star Fighter"
+developer = "Krisalis Software"
+publisher = "The 3DO Company"
+released = "1995"
+regions = ["NA", "PAL"]
+source = "listing"
+
+dumps = ["Star Fighter (USA, Europe).chd"]
+sha256 = { "Star Fighter (USA, Europe).chd" = "6a8b7d5e9c3b26224ec0811eda444ca2c5d545864bf5c9df7f960a29fdd3c6e6" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Star Wars: Rebel Assault"
+developer = "LucasArts"
+publisher = "LucasArts (NA); Electronic Arts (PAL); Electronic Arts Victor (JP)"
+released = "1994-12-01"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Star Wars - Rebel Assault (USA, Europe).chd"]
+sha256 = { "Star Wars - Rebel Assault (USA, Europe).chd" = "06ee7408e8f98b9815210b70b0b4eb3f9511abb697f22fe0183c7ba3e6b41715" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Starblade"
+developer = "HighTech Lab. Japan"
+publisher = "Panasonic; Namco (JP)"
+released = "1994-12-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Starblade (USA, Korea).chd"]
+sha256 = { "Starblade (USA, Korea).chd" = "f2a8b9a06a80a120d74203c2cc5df065e46d82f11a679463a3f09efe6cae92d3" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Stellar 7: Draxon's Revenge"
+developer = "Dynamix"
+publisher = "Dynamix (NA); T&E Soft (JP)"
+released = "1994-01"
+regions = ["NA", "JP"]
+source = "listing"
+
+dumps = ["Stellar 7 - Draxon's Revenge (USA).chd"]
+sha256 = { "Stellar 7 - Draxon's Revenge (USA).chd" = "ba6ecdac3a8b97a13f4823d5966922c1740d085c688eb393fb0af048dbabaf6a" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Strahl"
+developer = "Media Entertainment"
+publisher = "Panasonic (NA); Media Entertainment (JP)"
+released = "1994-12-02"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Striker: World Cup Special"
+developer = "Rage Software"
+publisher = "Coconuts Japan Entertainment JP; Panasonic PAL"
+released = "1995-05-19"
+regions = ["JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Super Real Mahjong P V"
+developer = "SETA Corporation"
+publisher = "SETA Corporation"
+released = "1995-12-15"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Super Real Mahjong PIV + Aishō Shindan"
+developer = "Opus Studio"
+publisher = "SETA Corporation"
+released = "1995-03-10"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Super Street Fighter II Turbo"
+developer = "Capcom"
+publisher = "Panasonic; Capcom JP"
+released = "1994-11-07"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Super Street Fighter II Turbo (USA) (RE2).chd"]
+sha256 = { "Super Street Fighter II Turbo (USA) (RE2).chd" = "30860b4e50804388d089d090eeccc4ef55c529031de56ac28ca49fcdf8418013" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Super Wing Commander"
+developer = "Origin Systems"
+publisher = "Origin Systems (NA); Electronic Arts (PAL); Electronic Arts Victor (JP)"
+released = "1994-05-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Supreme Warrior"
+developer = "Digital Pictures"
+publisher = "Acclaim Distribution (NA); Acclaim Japan (JP)"
+released = "1994-08-25"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Syndicate"
+developer = "Bullfrog Productions"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1995-06-09"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+dumps = ["Syndicate (USA).chd"]
+sha256 = { "Syndicate (USA).chd" = "bdac0bcd26dacb888c28ad10e4ee39a5ea04f56d3cbcf6978e739cae081b8d17" }
+bios = "panafz1.bin"
+notes = "The image's SHA-256 is in the catalogue. First run on 2026-12-05 by `tools/library-sweep.sh`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Taiketsu! Rooms"
+developer = "Sanyei Shobou"
+publisher = "Sanyo"
+released = "1995-08-07"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Tanjō: Debut Pure"
+developer = "Fill-in-Cafe"
+publisher = "Shar Rock"
+released = "1996-03-22"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Terasawa Takeichi no Takeru"
+developer = "Fun Project"
+publisher = "Panasonic"
+released = "1994-04-29"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Theatre Wars: Goraku no Dendō"
+developer = "Scitron & Art"
+publisher = "Hamlet"
+released = "1994-05-14"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Theme Park"
+developer = "Bullfrog Productions"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1995-01-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Toki o Koeta Tegami: The Letter That Over Came Time"
+developer = "Thinking Rabbit"
+publisher = "Panasonic"
+released = "1994-05-28"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Tokimeki Mahjong Paradise Special"
+developer = "Sonnet Computer Entertainment"
+publisher = "Sonnet Computer Entertainment"
+released = "1996-03-01"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Total Eclipse"
+developer = "Crystal Dynamics"
+publisher = "Crystal Dynamics; Byse, Inc. (JP)"
+released = "1994-01-08"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Totsugeki Kikan (Karakuri) Megadasu!!"
+developer = "Warp"
+publisher = "Warp"
+released = "1994-12-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "The Tower"
+developer = "OpenBook Co., Ltd."
+publisher = "OpenBook Co., Ltd."
+released = "1996-03-08"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Trip'd"
+developer = "Warp"
+publisher = "Panasonic; Sanei Shobo Publishing (JP)"
+released = "1994-08-06"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Twinkle Knights"
+developer = "Axes Art Amuse"
+publisher = "Intarus"
+released = "1995-03-17"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Twisted: The Game Show"
+developer = "Studio 3DO"
+publisher = "Electronic Arts; Electronic Arts Victor (JP)"
+released = "1994-04-15"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Uchuu Seibutsu Flopon-kun"
+developer = "WARP"
+publisher = "Sanyei Shobou"
+released = "1994-08-06"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Ultraman Powered"
+developer = "Tose"
+publisher = "Bandai"
+released = "1994-03-20"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "V-Goal Soccer '96"
+developer = "Tecmo"
+publisher = "Tecmo"
+released = "1996-03-22"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Virtual Cameraman Part 1: Sawada Naomi and Juri Anna"
+developer = "Naxat Soft"
+publisher = "Trans-Pegasus Limited"
+released = "1995-02-17"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Virtual Cameraman Part 2: Kawai Natsumi and Tachihara Kimi"
+developer = "Naxat Soft"
+publisher = "Trans-Pegasus Limited"
+released = "1995-03-24"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Virtual Cameraman Part 3: Sugimoto Yumika"
+developer = "Naxat Soft"
+publisher = "Trans-Pegasus Limited"
+released = "1995-04-28"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Virtual Cameraman Part 4: Fujitani Shiori"
+developer = "Naxat Soft"
+publisher = "Trans-Pegasus Limited"
+released = "1995-06-02"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Virtual Cameraman Part 5: Ando Ari"
+developer = "Naxat Soft"
+publisher = "Trans-Pegasus Limited"
+released = "1995-06-30"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Virtuoso"
+developer = "MotiveTime Ltd."
+publisher = "Data East (NA); Elite Systems (PAL); Imagineer (JP)"
+released = "1995-07-06"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "VR Stalker"
+developer = "Morpheus Interactive"
+publisher = "American Laser Games"
+released = "1994-10-13"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Waialae Country Club"
+developer = "T&E Soft"
+publisher = "Panasonic(NA); T&E Soft (JP)"
+released = "1994-10-20"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Way of the Warrior"
+developer = "Naughty Dog"
+publisher = "Universal Interactive Studios"
+released = "1994-08-30"
+regions = ["NA", "JP", "PAL"]
+source = "listing"
+
+[[title]]
+name = "Who Shot Johnny Rock?"
+developer = "American Laser Games"
+publisher = "American Laser Games"
+released = "1994-06-21"
+regions = ["NA"]
+source = "listing"
+
+[[title]]
+name = "Wicked 18"
+developer = "T&E Soft"
+publisher = "Panasonic"
+released = "1995-03-28"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "Wing Commander III: Heart of the Tiger"
+developer = "Origin Systems"
+publisher = "Origin Systems"
+released = "1995-06-12"
+regions = ["NA", "PAL"]
+source = "listing"
+
+dumps = ["Wing Commander III - Heart of the Tiger (USA, Europe) (Disc 1).chd", "Wing Commander III - Heart of the Tiger (USA, Europe) (Disc 2).chd"]
+sha256 = { "Wing Commander III - Heart of the Tiger (USA, Europe) (Disc 1).chd" = "ba75b56d7757e04f80403ee9715bfac420f40958e13737dcfc15c8997d1042eb", "Wing Commander III - Heart of the Tiger (USA, Europe) (Disc 2).chd" = "2f1bb6fd5d229390162be9719776a8de681481d714127dc1d15a985247165b61" }
+bios = "panafz1.bin"
+notes = "Two discs; the second is in a playlist. The image's SHA-256 is in the catalogue, and what was measured from the image is recorded in `docs/modules/disc.md`. A cell in the table is filled from a measurement record and never from expectation."
+[[title]]
+name = "Winning Post"
+developer = "Koei"
+publisher = "Koei"
+released = "1994-09-16"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Wolfenstein 3D"
+developer = "Logicware"
+publisher = "Interplay Productions; Electronic Arts Victor (JP)"
+released = "1995-10-19"
+regions = ["NA", "JP"]
+source = "listing"
+
+[[title]]
+name = "World Cup Golf: Hyatt Dorado Beach"
+developer = "Arc Developments"
+publisher = "U.S. Gold"
+released = "1994-11-15"
+regions = ["NA", "PAL"]
+source = "listing"
+
+[[title]]
+name = "The Yakyūken Special"
+developer = "Societa"
+publisher = "Societa Daikanyama"
+released = "1994-11-11"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Yamamura Misa Suspense: Kyōto Anba Sansō Satsujin Jiken"
+developer = "Tose"
+publisher = "Pack-In-Video"
+released = "1994-03-20"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Yū Yū Hakusho"
+developer = "Hudson Soft, Tose"
+publisher = "Tomy"
+released = "1994-12-23"
+regions = ["JP"]
+source = "listing"
+
+[[title]]
+name = "Blood of the Zombies"
+developer = ""
+publisher = ""
+released = ""
+regions = []
+source = "project"
+notes = "Listed by this project before the public listing was consulted; the public listing does not carry it."
+
+[[title]]
+name = "Midnight Raiders"
+developer = ""
+publisher = ""
+released = ""
+regions = []
+source = "project"
+notes = "Listed by this project before the public listing was consulted; the public listing does not carry it."
+
+[[title]]
+name = "The Lawnmower Man"
+developer = ""
+publisher = ""
+released = ""
+regions = []
+source = "project"
+notes = "Listed by this project before the public listing was consulted; the public listing does not carry it."
+
+[[title]]
+name = "Time Commando"
+developer = ""
+publisher = ""
+released = ""
+regions = []
+source = "project"
+notes = "Listed by this project before the public listing was consulted; the public listing does not carry it."
+

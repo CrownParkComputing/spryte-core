@@ -1,0 +1,12 @@
+[package]
+name = "ledger-gen"
+description = "Renders spec/ledger.toml into the documentation, and checks the ledger's claims against the tree."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+toml.workspace = true

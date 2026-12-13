@@ -1,0 +1,12 @@
+[package]
+name = "retro3do-trace"
+description = "Golden traces captured from real 3DO hardware, and the reader for them."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"

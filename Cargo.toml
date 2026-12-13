@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/trace",
+    "crates/harness",
+    "tools/ledger-gen",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "LicenseRef-Spryte-Source-Available-1.0"
+repository = "https://github.com/CrownParkComputing/spryte-core"
+publish = false
+
+[workspace.dependencies]
+toml = "0.8"
+
+[profile.test]
+opt-level = 2
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

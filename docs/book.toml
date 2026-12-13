@@ -1,0 +1,10 @@
+[book]
+title = "The clean-room 3DO"
+description = "A 3DO emulator written from published specifications, with a ledger that says where every routine's behaviour comes from."
+language = "en"
+src = "."
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = ""

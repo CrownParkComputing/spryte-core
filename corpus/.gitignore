@@ -1,0 +1,6 @@
+# Third-party material, fetched by corpus/fetch.sh and never committed.
+/hardware/
+/patents/
+/sdk/
+/text/
+*.part
