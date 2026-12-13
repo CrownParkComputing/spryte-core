@@ -131,6 +131,59 @@ fn demo_rom_boots_without_a_disc_and_draws_a_picture() {
     }
 }
 
+/// Run `slices` million-cycle slices, failing if the machine ever stops.
+fn advance(machine: &mut Machine, slices: usize) {
+    let mut audio = Vec::new();
+    for _ in 0..slices {
+        let run = machine.run(1_000_000);
+        machine.drain_audio(&mut audio);
+        assert_eq!(run.stopped, None, "the demonstration must keep running");
+    }
+}
+
+/// The marker's authored position: source (152, 204) is presentation row 408.
+fn marker(machine: &Machine) -> [u8; 3] {
+    let frame = machine.picture().expect("a picture was published");
+    frame.pixels[408 * 320 + 152]
+}
+
+#[test]
+fn demo_rom_recolours_the_marker_while_a_b_or_c_is_held() {
+    use retro3do_core::pbus::{ControlPad, Report};
+
+    let mut machine = boot();
+    advance(&mut machine, 40);
+    assert_eq!(
+        marker(&machine),
+        [248, 248, 240],
+        "with no pad held the marker is white"
+    );
+
+    // The host loads one control-pad report and the end marker, exactly as
+    // the front end does for a single pad.
+    for (name, pad, expected) in [
+        ("A", ControlPad { a: true, ..Default::default() }, [248, 0, 0]),
+        ("B", ControlPad { b: true, ..Default::default() }, [0, 248, 0]),
+        ("C", ControlPad { c: true, ..Default::default() }, [0, 0, 240]),
+    ] {
+        machine
+            .load_pad_reports(&[pad.report(), Report::no_device()])
+            .expect("one pad and an end marker fit the field");
+        advance(&mut machine, 4);
+        assert_eq!(marker(&machine), expected, "{name} recolours the marker");
+
+        machine
+            .load_pad_reports(&[ControlPad::default().report(), Report::no_device()])
+            .expect("one pad and an end marker fit the field");
+        advance(&mut machine, 4);
+        assert_eq!(
+            marker(&machine),
+            [248, 248, 240],
+            "released, the marker is white again"
+        );
+    }
+}
+
 #[test]
 fn demo_rom_image_is_the_authored_binary() {
     // The committed image is the authored bytes only; the machine zero-fills
